@@ -1,0 +1,109 @@
+<template>
+    <div class="calculator-wrapper">
+        <!-- ─── Display Area ─── -->
+        <div class="display-container">
+            <div class="display-expression">{expression}</div>
+            <div class="display-value">{displayValue}</div>
+        </div>
+
+        <!-- ─── Button Grid ─── -->
+        <lightning-layout multiple-rows class="button-grid">
+
+            <!-- Row 1: Clear / Power / Divide -->
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-function" data-value="C" onclick={handleButtonClick}>C</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-function" data-value="CE" onclick={handleButtonClick}>CE</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-operator" data-value="^" onclick={handleButtonClick}>x<sup>y</sup></button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-operator" data-value="/" onclick={handleButtonClick}>&divide;</button>
+            </lightning-layout-item>
+
+            <!-- Row 2: 7 8 9 * -->
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="7" onclick={handleButtonClick}>7</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="8" onclick={handleButtonClick}>8</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="9" onclick={handleButtonClick}>9</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-operator" data-value="*" onclick={handleButtonClick}>&times;</button>
+            </lightning-layout-item>
+
+            <!-- Row 3: 4 5 6 - -->
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="4" onclick={handleButtonClick}>4</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="5" onclick={handleButtonClick}>5</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="6" onclick={handleButtonClick}>6</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-operator" data-value="-" onclick={handleButtonClick}>&minus;</button>
+            </lightning-layout-item>
+
+            <!-- Row 4: 1 2 3 + -->
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="1" onclick={handleButtonClick}>1</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="2" onclick={handleButtonClick}>2</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="3" onclick={handleButtonClick}>3</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-operator" data-value="+" onclick={handleButtonClick}>+</button>
+            </lightning-layout-item>
+
+            <!-- Row 5: +/- 0 . = -->
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-function" data-value="+/-" onclick={handleButtonClick}>&plusmn;</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="0" onclick={handleButtonClick}>0</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-number" data-value="." onclick={handleButtonClick}>.</button>
+            </lightning-layout-item>
+            <lightning-layout-item size="3" padding="around-small">
+                <button class="calc-btn btn-equals" data-value="=" onclick={handleButtonClick}>=</button>
+            </lightning-layout-item>
+
+        </lightning-layout>
+
+        <!-- ─── History Toggle ─── -->
+        <div class="history-section">
+            <button class="history-toggle" onclick={toggleHistory}>
+                <lightning-icon icon-name="utility:clock" size="xx-small" alternative-text="History"></lightning-icon>
+                &nbsp;History {historyToggleLabel}
+            </button>
+
+            <template if:true={showHistory}>
+                <div class="history-panel">
+                    <template if:true={hasHistory}>
+                        <template for:each={history} for:item="entry">
+                            <div key={entry.id} class="history-entry" onclick={handleHistoryClick} data-id={entry.id}>
+                                <span class="history-expression">{entry.expression}</span>
+                                <span class="history-result">= {entry.result}</span>
+                            </div>
+                        </template>
+                        <button class="history-clear" onclick={clearHistory}>Clear History</button>
+                    </template>
+                    <template if:false={hasHistory}>
+                        <div class="history-empty">No calculations yet.</div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>
