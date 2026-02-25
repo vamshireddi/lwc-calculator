@@ -12,6 +12,8 @@ A **Next-Gen Modern Calculator** built on the Salesforce Platform with a glassmo
 | Testing | Jest (LWC) + Apex Unit Tests |
 
 ## Features
+<img width="1853" height="1081" alt="image" src="https://github.com/user-attachments/assets/45ecc389-35a2-4281-9cef-60935c1b4e45" />
+
 
 - **Arithmetic**: Add, Subtract, Multiply, Divide, Power (Exponentiation)
 - **Glassmorphism UI**: Frosted glass effect, gradient backgrounds, vibrant hover states
